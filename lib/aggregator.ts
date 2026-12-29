@@ -19,7 +19,12 @@ export const processMessage = (
 ) => {
   if (typeof message.ruleId === 'undefined') return summary;
 
-  const ruleId = message.ruleId !== null ? message.ruleId : 'syntax error';
+  const ruleId =
+    message.ruleId !== null
+      ? message.ruleId
+      : message.fatal
+        ? 'syntax error'
+        : 'unused eslint-disable directive';
   const severity = message.severity;
   const errors = severity === 2 ? 1 : 0;
   const warnings = severity === 1 ? 1 : 0;
